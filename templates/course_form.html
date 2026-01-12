@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{% if course %}Edit Course{% else %}New Course{% endif %}</h2>
+  <form method="post">
+    <label>Code: <input name="course_code" value="{{ course.course_code if course else '' }}"></label><br>
+    <label>Name: <input name="course_name" value="{{ course.course_name if course else '' }}"></label><br>
+    <label>Instructor: <input name="instructor" value="{{ course.instructor if course else '' }}"></label><br>
+    <label>Capacity: <input name="capacity" value="{{ course.capacity if course else 0 }}"></label><br>
+    <label>Credits: <input name="credits" value="{{ course.credits if course else 3 }}"></label><br>
+    <button type="submit">Save</button>
+  </form>
+{% endblock %}

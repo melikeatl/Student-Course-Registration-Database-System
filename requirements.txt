@@ -1,0 +1,7 @@
+Flask==2.2.5
+Flask-Login==0.6.2
+Flask-WTF==1.1.1
+WTForms==3.0.1
+SQLAlchemy==2.0.19
+werkzeug==2.2.3
+# cx_Oracle optional (Oracle support) - install only if needed

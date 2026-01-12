@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Course - Students Report</h2>
+  {% for c, students in course_students %}
+    <h3>{{ c.course_code }} - {{ c.course_name }} ({{ students|length }} students)</h3>
+    <ul>
+      {% for s in students %}
+        <li>{{ s.full_name or s.username }} ({{ s.email }})</li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+{% endblock %}

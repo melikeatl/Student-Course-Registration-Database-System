@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Welcome {{ user.full_name or user.username }}</h2>
+  <h3>Available Courses</h3>
+  <table>
+    <tr><th>Code</th><th>Name</th><th>Instructor</th><th>Credits</th><th>Action</th></tr>
+    {% for c in courses %}
+      <tr>
+        <td>{{ c.course_code }}</td>
+        <td>{{ c.course_name }}</td>
+        <td>{{ c.instructor }}</td>
+        <td>{{ c.credits }}</td>
+        <td>
+          {% if c.course_id in enrolled_course_ids %}
+            <form method="post" action="/drop/{{ c.course_id }}"><button type="submit">Drop</button></form>
+          {% else %}
+            <form method="post" action="/enroll/{{ c.course_id }}"><button type="submit">Enroll</button></form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  <a href="/logout">Logout</a>
+{% endblock %}
